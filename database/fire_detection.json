@@ -1,0 +1,19 @@
+{
+    "fire_status": "NO FIRE",
+    "camera_status": "OFFLINE",
+    "total_fire_events": 1,
+    "confidence": 0.0,
+    "last_detection": "22-12-2026 18:20:46",
+    "fire_locations": [
+        {
+            "location_id": 1,
+            "center_x": 1170.19,
+            "center_y": 368.64,
+            "normalized_x": 0.6094726244608561,
+            "normalized_y": 0.3413315949616609,
+            "confidence": 0.5845,
+            "first_detection_time": "22-12-2026 18:20:38",
+            "last_detection_time": "22-12-2026 18:20:46"
+        }
+    ]
+}

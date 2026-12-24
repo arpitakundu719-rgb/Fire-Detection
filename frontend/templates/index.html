@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Detection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Fire Detection</h1>
+            <p>Real-time fire and smoke monitoring</p>
+        </div>
+        <div class="topbar-actions">
+            <div class="camera-status status-stopped" id="cameraBadge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="cameraStatus">STOPPED</span>
+            </div>
+            <div class="camera-controls">
+                <button class="camera-button start-camera" id="startCamera" type="button">Start camera</button>
+                <button class="camera-button stop-camera" id="stopCamera" type="button" disabled>Stop camera</button>
+            </div>
+            <span class="camera-action-status" id="cameraActionStatus" aria-live="polite">Camera stopped</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="panel camera-panel" aria-labelledby="cameraHeading">
+            <div class="panel-heading">
+                <h2 id="cameraHeading">Live camera</h2>
+                <span class="live-label">LIVE FEED</span>
+            </div>
+            <div class="camera-frame" id="cameraFrame">
+                <div class="camera-placeholder" aria-hidden="true">WAITING FOR CAMERA</div>
+                <img
+                    id="cameraFeed"
+                    src="{{ url_for('video_feed') }}"
+                    alt="Live fire detection camera feed"
+                >
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <section id="fireAlert" class="alert-card" role="status" aria-live="polite">
+                <span class="alert-icon" aria-hidden="true">!</span>
+                <div>
+                    <p class="eyebrow">ALERT</p>
+                    <h2 id="fireStatus">CONNECTING</h2>
+                    <p id="lastDetection">No fire detected yet</p>
+                </div>
+            </section>
+
+            <section class="metric-grid" aria-label="Detection summary">
+                <article class="metric-card">
+                    <p>Fire confidence</p>
+                    <strong id="confidence">0.00%</strong>
+                </article>
+                <article class="metric-card">
+                    <p>Total fire events</p>
+                    <strong id="totalEvents">0</strong>
+                </article>
+            </section>
+
+            <section class="panel events-panel" aria-labelledby="eventsHeading">
+                <div class="panel-heading">
+                    <h2 id="eventsHeading">Recent detections</h2>
+                    <span class="event-count" id="eventCount">0</span>
+                </div>
+                <div class="event-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">LAST DETECTED</th>
+                                <th scope="col">CONFIDENCE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fireEventList">
+                            <tr>
+                                <td colspan="3" class="empty-state">No fire events yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
